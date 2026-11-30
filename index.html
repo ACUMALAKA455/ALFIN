@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>JADWAL PIKET SMK CIBENING</title>
+</head>
+
+<body>
+
+<!-- HALAMAN LOGIN -->
+<section id="loginPage">
+    <div class="login-box">
+      <img src="img/logo CIBENING.png" class="logo-cibening">
+        <h1>🔐 LOGIN</h1>
+        <p>JADWAL PIKET SMK CIBENING</p>
+
+        <form id="loginForm">
+            <div class="input-box">
+                <input
+                    id="username"
+                    type="text"
+                    placeholder="Username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="input-box">
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button class="login-btn" type="submit">
+                LOGIN
+            </button>
+        </form>
+
+        <p id="error" role="alert">
+            Username atau password salah!
+        </p>
+    </div>
+</section>
+
+<!-- HALAMAN UTAMA -->
+<section id="dashboard" style="display: none;">
+<div class="header">
+    <img src="img/logo CIBENING.png" class="logo-dashboard" alt="Logo Cibening">
+    <h1>JADWAL PIKET</h1>
+</div>
+<header>
+    <h1>📚 JADWAL PIKET SMK CIBENING</h1>
+    <p>Sistem Jadwal Piket dan Tugas Kelas</p>
+</header>
+
+<!-- MENU NAVIGASI -->
+<nav>
+    <button class="nav-btn active"
+        onclick="showPage('tugas', this)">
+        📋 TUGAS
+    </button>
+
+    <button class="nav-btn"
+        onclick="showPage('jadwal', this)">
+        📅 JADWAL PIKET
+    </button>
+
+    <button class="nav-btn"
+        onclick="showPage('motivasi', this)">
+        ✨ MOTIVASI
+    </button>
+</nav>
+
+<div class="container">
+
+    <div class="clock" id="clock">
+        Memuat waktu...
+    </div>
+
+    <!-- MENU TUGAS -->
+    <section id="tugas" class="page active">
+        <div class="panel">
+            <h2>📋 DAFTAR TUGAS PIKET</h2>
+
+            <div class="task-list">
+
+                <div class="task-card">
+                    <span class="task-icon">🪑</span>
+                    <div>
+                        <strong>Menaikkan Kursi</strong>
+                        <p>Menaikkan kursi ke atas meja.</p>
+                    </div>
+                </div>
+
+                <div class="task-card">
+                    <span class="task-icon">🧹</span>
+                    <div>
+                        <strong>Menyapu Lantai</strong>
+                        <p>Menyapu bagian dalam dan luar kelas.</p>
+                    </div>
+                </div>
+
+                <div class="task-card">
+                    <span class="task-icon">🧽</span>
+                    <div>
+                        <strong>Mengepel Lantai</strong>
+                        <p>Mengepel bagian dalam dan luar kelas.</p>
+                    </div>
+                </div>
+
+                <div class="task-card">
+                    <span class="task-icon">📝</span>
+                    <div>
+                        <strong>Menghapus Papan Tulis</strong>
+                        <p>Membersihkan papan tulis.</p>
+                    </div>
+                </div>
+
+                <div class="task-card">
+                    <span class="task-icon">🍱</span>
+                    <div>
+                        <strong>Mengambil MBG</strong>
+                        <p>Mengambil dan mengantarkan MBG.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU JADWAL -->
+    <section id="jadwal" class="page">
+        <div class="panel">
+            <h2>📅 JADWAL PIKET KELAS</h2>
+
+            <div class="level-menu">
+                <button class="active"
+                    onclick="showLevel('kelas10', this)">
+                    KELAS 10
+                </button>
+
+                <button
+                    onclick="showLevel('kelas11', this)">
+                    KELAS 11
+                </button>
+
+                <button
+                    onclick="showLevel('kelas12', this)">
+                    KELAS 12
+                </button>
+            </div>
+
+            <div id="kelas10" class="subpage active">
+                <div class="class-menu" id="menu-kelas10"></div>
+                <div id="isi-kelas10"></div>
+            </div>
+
+            <div id="kelas11" class="subpage">
+                <div class="class-menu" id="menu-kelas11"></div>
+                <div id="isi-kelas11"></div>
+            </div>
+
+            <div id="kelas12" class="subpage">
+                <div class="class-menu" id="menu-kelas12"></div>
+                <div id="isi-kelas12"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MENU MOTIVASI -->
+    <section id="motivasi" class="page">
+    <h2>✨ MOTIVASI PIKET KELAS</h2>
+
+    <div class="motivasi-card">
+        <div style="font-size: 40px;">🌿</div>
+        <h3>Motivasi Piket Kelas</h3>
+        <p>
+            Piket bukan sekadar rutinitas atau formalitas, tetapi bukti bahwa kita peduli terhadap kenyamanan pembelajaran di dalam kelas.
+        </p>
+    </div>
+</section>
+
+    <!-- TOMBOL LOGOUT -->
+    <button class="logout" onclick="logout()">
+        🚪 LOGOUT
+    </button>
+
+</div>
+
+<footer>
+    &copy; 2026 Jadwal Piket SMK Cibening
+</footer>
+
+</section>
+<script src="script.js"></script>
+</body>
+</html>
